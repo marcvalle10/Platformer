@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dft6fcdx0c6n4"]
+
+[ext_resource type="Script" uid="uid://dyjf1kaf7wg6n" path="res://hacha_area_ataque.gd" id="1_v6466"]
+[ext_resource type="Texture2D" uid="uid://b22yns74dyorx" path="res://imagenes/hacha.png" id="2_q3q24"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v6466"]
+radius = 5.0
+height = 18.0
+
+[node name="hacha" type="Area2D"]
+script = ExtResource("1_v6466")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(0.75, 0.60714287)
+texture = ExtResource("2_q3q24")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_v6466")
