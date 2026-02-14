@@ -4,6 +4,7 @@ const SPEED = 100.0
 const JUMP_VELOCITY = -600.0
 
 func _ready():
+	add_to_group("jugador") # ✅ CLAVE: para que el hacha te pueda matar
 	$AnimationPlayer.play("idle")
 
 func _physics_process(delta):

@@ -1,8 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://dc4637btixvks"]
+[gd_scene load_steps=19 format=3 uid="uid://dc4637btixvks"]
 
 [ext_resource type="Script" uid="uid://cc1ca6vm5lyvh" path="res://EnemigoHacha.gd" id="1_k1cc5"]
 [ext_resource type="PackedScene" uid="uid://dft6fcdx0c6n4" path="res://hacha.tscn" id="2_k1cc5"]
 [ext_resource type="Texture2D" uid="uid://bb0k1cdgj120x" path="res://sprites/enemigo.png" id="2_xsbdu"]
+[ext_resource type="Script" uid="uid://cqxjy753yedo0" path="res://area_ataque.gd" id="4_xqwau"]
+[ext_resource type="Texture2D" uid="uid://b22yns74dyorx" path="res://imagenes/hacha.png" id="4_xsbdu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cpk6b"]
 atlas = ExtResource("2_xsbdu")
@@ -89,6 +91,10 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cpk6b"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xqwau"]
+radius = 3.4248705
+height = 12.206663
+
 [node name="EnemigoAtaca" type="CharacterBody2D"]
 scale = Vector2(2.5, 2.5)
 script = ExtResource("1_k1cc5")
@@ -103,9 +109,19 @@ animation = &"caminando"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_cpk6b")
 
-[node name="AreaAtaque" type="Node2D" parent="."]
-position = Vector2(9.999999, 0)
+[node name="AreaAtaque" type="Area2D" parent="."]
+position = Vector2(8.8, 1.1999999)
+script = ExtResource("4_xqwau")
 
-[node name="hacha" parent="AreaAtaque" instance=ExtResource("2_k1cc5")]
-position = Vector2(7.1525574e-07, 1.4305115e-06)
+[node name="Sprite2D" type="Sprite2D" parent="AreaAtaque"]
+position = Vector2(3.600001, -6)
 rotation = 0.5235988
+scale = Vector2(0.4911506, 0.44740066)
+texture = ExtResource("4_xsbdu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque"]
+position = Vector2(3.6, -5.9999995)
+rotation = 0.5235988
+shape = SubResource("CapsuleShape2D_xqwau")
+
+[node name="Timer" type="Timer" parent="."]

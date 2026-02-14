@@ -1,19 +1,32 @@
-[gd_scene load_steps=4 format=3 uid="uid://dft6fcdx0c6n4"]
+[gd_scene load_steps=5 format=3 uid="uid://dft6fcdx0c6n4"]
 
-[ext_resource type="Script" uid="uid://dyjf1kaf7wg6n" path="res://hacha_area_ataque.gd" id="1_v6466"]
-[ext_resource type="Texture2D" uid="uid://b22yns74dyorx" path="res://imagenes/hacha.png" id="2_q3q24"]
+[ext_resource type="Script" uid="uid://do4y7g8ul28up" path="res://hacha.gd" id="1_2hacha"]
+[ext_resource type="Texture2D" uid="uid://b22yns74dyorx" path="res://imagenes/hacha.png" id="2_tex"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v6466"]
-radius = 5.0
-height = 18.0
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
 
-[node name="hacha" type="Area2D"]
-script = ExtResource("1_v6466")
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 7.0
+
+[node name="Hacha" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_2hacha")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -4.7683716e-07)
-scale = Vector2(0.75, 0.60714287)
-texture = ExtResource("2_q3q24")
+modulate = Color(1, 0.5529412, 1, 1)
+material = SubResource("CanvasItemMaterial_1")
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_v6466")
+shape = SubResource("CircleShape2D_1")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 55
+lifetime = 0.25
+explosiveness = 0.2
+randomness = 0.6
+fixed_fps = 60
+local_coords = true

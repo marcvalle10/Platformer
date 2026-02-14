@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://gvmxm685m5xa"]
+
+[ext_resource type="Script" uid="uid://cc1ca6vm5lyvh" path="res://EnemigoHacha.gd" id="1_xsbdu"]
+[ext_resource type="Texture2D" uid="uid://bb0k1cdgj120x" path="res://sprites/enemigo.png" id="2_xqwau"]
+[ext_resource type="Texture2D" uid="uid://b22yns74dyorx" path="res://imagenes/hacha.png" id="4_ui66y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpk6b"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(0, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owdwa"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(34, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycwqe"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(68, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4mpn"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(102, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3jwe"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(136, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tec1s"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(170, 50, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1voko"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(0, 0, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1aui"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(34, 0, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6x6o"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(68, 0, 34, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44kbx"]
+atlas = ExtResource("2_xqwau")
+region = Rect2(102, 0, 34, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lip4c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpk6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owdwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycwqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4mpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3jwe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tec1s")
+}],
+"loop": true,
+"name": &"caminando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1voko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1aui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6x6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44kbx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cpk6b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_icdfu"]
+radius = 4.0
+height = 15.199982
+
+[node name="EnemigoAtaca" type="CharacterBody2D"]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_xsbdu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lip4c")
+animation = &"caminando"
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_cpk6b")
+
+[node name="AreaAtaque" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="AreaAtaque"]
+position = Vector2(11.599999, -1.1999999)
+rotation = 0.4886922
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ui66y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque"]
+position = Vector2(11.599999, -1.2)
+rotation = 0.4886922
+shape = SubResource("CapsuleShape2D_icdfu")
+
+[connection signal="body_entered" from="AreaAtaque" to="AreaAtaque" method="_on_body_entered"]

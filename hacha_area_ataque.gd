@@ -11,15 +11,14 @@ func _ready() -> void:
 	monitoring = true
 	monitorable = true
 	body_entered.connect(_on_body_entered)
+
+	# Para que no quede detrás del TileMap
 	z_index = 100
 
-	print("🪓 Hacha instanciada. Pos=", global_position, " dir=", direction, " speed=", speed)
-	if has_node("Sprite2D"):
-		print("🖼️ Texture=", $Sprite2D.texture, " visible=", $Sprite2D.visible, " scale=", $Sprite2D.scale)
-
-	# ✅ En lugar de límites fijos por X: vive 3 segundos y se borra
+	# (Opcional) autodestruir después de 3s para no llenar la escena
 	await get_tree().create_timer(3.0).timeout
-	queue_free()
+	if is_instance_valid(self):
+		queue_free()
 
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
@@ -30,4 +29,4 @@ func _on_body_entered(body: Node) -> void:
 			body.morir()
 		else:
 			body.queue_free()
-	queue_free()
+		queue_free()
